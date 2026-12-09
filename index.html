@@ -38,6 +38,8 @@
      fades in under it with a small live light. Nothing else moves. */
   .metrics{flex-wrap:nowrap;gap:26px}.metric{min-width:0;flex:1 1 0}
   .metric b{font-size:clamp(28px,3.1vw,38px);transition:text-shadow 1.1s ease}
+  .metrics-note{margin:12px auto 0;max-width:460px;font-size:11.5px;line-height:1.5;color:var(--soft);text-align:center;opacity:.85}
+  .metrics-note a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(221,188,102,.4)}
   .metric b.tick{text-shadow:0 0 24px rgba(159,180,212,.8)}
   .metric em.wk{display:block;font-style:normal;font-size:11.5px;letter-spacing:.03em;color:var(--gold);margin-top:8px;min-height:15px;white-space:nowrap;font-variant-numeric:tabular-nums;opacity:0;transform:translateY(3px);transition:opacity .9s ease 1.2s,transform .9s ease 1.2s}
   .metrics.in em.wk.has{opacity:1;transform:none}
@@ -445,10 +447,11 @@ nav a.nav-cta:hover{color:#05070C;opacity:1;transform:translateY(-2px);backgroun
   <div class="covered">
     <p class="bio">Marcus J Ball has been campaigning to criminalise lying in politics since June 2016. He is the private prosecutor who prosecuted Boris Johnson for alleged Misconduct in Public Office, in an attempt to set a precedent that lying in politics was a criminal offence. He is the producer and presenter of an upcoming documentary film about lying in politics and the fight to make it illegal. The UK government is now criminalising lying by the Prime Minister, ministers and nearly all public officials with the new “Misleading the Public” offence in the Public Office (Accountability) Bill. He is campaigning to strengthen it using his experience prosecuting Johnson and extend it to all legislators.</p>
     <div class="metrics">
-      <div class="metric"><b id="m-backers" data-n="21486" data-week="267">21,486</b><span>Financial Backers</span><em class="wk" id="m-backers-wk"></em></div>
+      <div class="metric"><b id="m-backers" data-n="21486" data-week="267">21,486</b><span>ExecProsec Financial Backers</span><em class="wk" id="m-backers-wk"></em></div>
       <div class="metric"><b id="m-subs" data-n="85371" data-week="13461">85,371</b><span>Email subscribers</span><em class="wk" id="m-subs-wk"></em></div>
       <div class="metric"><b id="m-followers" data-n="188298" data-week="20852">188,298</b><span>Followers across platforms</span><em class="wk" id="m-followers-wk"></em></div>
     </div>
+    <p class="metrics-note">Backers fund <a href="https://www.execprosec.org" target="_blank" rel="noopener">ExecProsec</a>, the not-for-profit organisation Marcus founded, not Marcus personally.</p>
     <div class="lab">Work covered by</div>
     <div class="grid">
       <a class="pi" href="https://www.bbc.co.uk/news/uk-politics-48445430" target="_blank" rel="noopener" aria-label="BBC"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTAgNDQiIGhlaWdodD0iMzIiPjxyZWN0IHg9IjAiIHk9IjIiIHdpZHRoPSIzMyIgaGVpZ2h0PSI0MCIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjM4IiB5PSIyIiB3aWR0aD0iMzMiIGhlaWdodD0iNDAiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI3NiIgeT0iMiIgd2lkdGg9IjMzIiBoZWlnaHQ9IjQwIiBmaWxsPSIjZmZmIi8+PHRleHQgeD0iMTYuNSIgeT0iMjkiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjayIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSIyMSIgZmlsbD0iIzA0MTQ0MCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+QjwvdGV4dD48dGV4dCB4PSI1NC41IiB5PSIyOSIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjIxIiBmaWxsPSIjMDQxNDQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5CPC90ZXh0Pjx0ZXh0IHg9IjkyLjUiIHk9IjI5IiBmb250LWZhbWlseT0iQXJpYWwgQmxhY2siIGZvbnQtd2VpZ2h0PSI5MDAiIGZvbnQtc2l6ZT0iMjEiIGZpbGw9IiMwNDE0NDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkM8L3RleHQ+PC9zdmc+" alt="BBC"></a>

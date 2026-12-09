@@ -66,6 +66,13 @@
   .plogo svg{height:18px;width:auto;max-width:100%;display:block}
   .phead{display:block;font-size:14.5px;color:#fff;line-height:1.5}
   .prow:hover .phead{color:var(--gold)}
+  .pvidwrap{padding:0 4px 18px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .pvid{position:relative;display:block;width:100%;max-width:520px;aspect-ratio:16/9;padding:0;border:1px solid rgba(255,255,255,.14);border-radius:4px;overflow:hidden;background:#000;cursor:pointer}
+  .pvid img{width:100%;height:100%;object-fit:cover;display:block;opacity:.82;transition:opacity .2s}
+  .pvid:hover img{opacity:1}
+  .pplay{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:rgba(10,20,40,.78);border:2px solid var(--gold)}
+  .pplay::after{content:"";position:absolute;left:23px;top:17px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent var(--gold)}
+  .pvid.on{cursor:default}.pvid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   @media(max-width:720px){.presspanel{left:22px;right:22px;width:auto;max-width:none}}
   /* testimonials: the panel is short now, so pin it back to the height the title used to sit at */
   @media(min-width:901px){body.lp-k-testimonials .presspanel{top:8vh;bottom:auto;transform:none;
@@ -1004,7 +1011,7 @@ function renderPhotos(box){
 }
 function renderPress(box){
   if(!window.PRESS){box.innerHTML='<p class="pp-note">Coverage unavailable.</p>';return;}
-  var SERIF=/guardian|times|independent|financial|new york|washington post|corriere|zeit|vanity|european|straits|peninsula|qatar|news international|standard|telegraph|observer|sabah/i;
+  var SERIF=/guardian|times|morning star|independent|financial|new york|washington post|corriere|zeit|vanity|european|straits|peninsula|qatar|news international|standard|telegraph|observer|sabah/i;
   var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function fmt(d){if(!d) return '';var p=d.split('-');return (p[2]?parseInt(p[2],10)+' ':'')+(p[1]?M[parseInt(p[1],10)-1]+' ':'')+p[0];}
   function logo(o){
@@ -1018,8 +1025,15 @@ function renderPress(box){
   rows.forEach(function(x,i){
     var a=document.createElement('a'); a.href=x.u; a.target='_blank'; a.rel='noopener'; a.className='prow';
     var num=String(total-i).padStart(3,'0');
-    a.innerHTML='<span class="pmeta"><span class="pnum">'+num+'</span><span class="pdate">'+fmt(x.d)+'</span>'+(x.c?'<span class="pcountry">'+esc(x.c)+'</span>':'')+'</span><span class="plogo">'+logo(x.o)+'</span><span class="phead">'+esc(x.h)+'</span>'+(x.op?'<span class="poped">Opinion piece by Marcus J. Ball</span>':'');
+    a.innerHTML='<span class="pmeta"><span class="pnum">'+num+'</span><span class="pdate">'+fmt(x.d)+'</span>'+(x.c?'<span class="pcountry">'+esc(x.c)+'</span>':'')+'</span><span class="plogo">'+logo(x.o)+'</span><span class="phead">'+esc(x.h)+'</span>'+(x.op?'<span class="poped">Opinion piece by Marcus J. Ball</span>':'')+(x.by?'<span class="poped">'+esc(x.by)+'</span>':'');
     box.appendChild(a);
+    if(x.yt){
+      a.style.borderBottom='0'; a.style.paddingBottom='10px';
+      var v=document.createElement('button'); v.type='button'; v.className='pvid'; v.setAttribute('aria-label','Play the '+x.o+' interview');
+      v.innerHTML='<img src="https://i.ytimg.com/vi/'+x.yt+'/hqdefault.jpg" alt="" loading="lazy"><span class="pplay" aria-hidden="true"></span>';
+      v.onclick=function(){ if(v.className.indexOf('on')>-1) return; v.className='pvid on'; v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+x.yt+'?autoplay=1&rel=0" title="'+esc(x.o)+' interview" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'; };
+      var w=document.createElement('div'); w.className='pvidwrap'; w.appendChild(v); box.appendChild(w);
+    }
   });
 }
 
